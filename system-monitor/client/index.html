@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Monitor</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">🖥️</div>
+                    <h1>System Monitor</h1>
+                </div>
+                <div class="header-controls">
+                    <div class="status-indicator" id="connectionStatus">
+                        <div class="status-dot"></div>
+                        <span>Connected</span>
+                    </div>
+                    <button class="btn btn-primary" id="refreshBtn">
+                        <span class="btn-icon">🔄</span>
+                        Refresh
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- System Info Card -->
+            <div class="card system-info-card">
+                <div class="card-header">
+                    <h2>System Information</h2>
+                    <div class="last-updated" id="lastUpdated">Last updated: Never</div>
+                </div>
+                <div class="card-content">
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">Hostname</span>
+                            <span class="info-value" id="hostname">Loading...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Operating System</span>
+                            <span class="info-value" id="osInfo">Loading...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Machine ID</span>
+                            <span class="info-value" id="machineId">Loading...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Status</span>
+                            <span class="info-value" id="overallStatus">
+                                <span class="status-badge status-checking">Checking...</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Checks Grid -->
+            <div class="checks-grid">
+                <!-- Disk Encryption Check -->
+                <div class="card check-card" id="diskEncryptionCard">
+                    <div class="card-header">
+                        <div class="check-icon">🔒</div>
+                        <h3>Disk Encryption</h3>
+                        <div class="check-status" id="diskEncryptionStatus">
+                            <div class="loading-spinner"></div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <p class="check-description">Verifying disk encryption status</p>
+                        <div class="check-details" id="diskEncryptionDetails">
+                            Checking encryption status...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OS Updates Check -->
+                <div class="card check-card" id="osUpdatesCard">
+                    <div class="card-header">
+                        <div class="check-icon">🔄</div>
+                        <h3>OS Updates</h3>
+                        <div class="check-status" id="osUpdatesStatus">
+                            <div class="loading-spinner"></div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <p class="check-description">Checking for system updates</p>
+                        <div class="check-details" id="osUpdatesDetails">
+                            Checking update status...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Antivirus Check -->
+                <div class="card check-card" id="antivirusCard">
+                    <div class="card-header">
+                        <div class="check-icon">🛡️</div>
+                        <h3>Antivirus</h3>
+                        <div class="check-status" id="antivirusStatus">
+                            <div class="loading-spinner"></div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <p class="check-description">Detecting antivirus software</p>
+                        <div class="check-details" id="antivirusDetails">
+                            Scanning for antivirus...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sleep Settings Check -->
+                <div class="card check-card" id="sleepSettingsCard">
+                    <div class="card-header">
+                        <div class="check-icon">😴</div>
+                        <h3>Sleep Settings</h3>
+                        <div class="check-status" id="sleepSettingsStatus">
+                            <div class="loading-spinner"></div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <p class="check-description">Verifying power management settings</p>
+                        <div class="check-details" id="sleepSettingsDetails">
+                            Checking power settings...
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Panel -->
+            <div class="card settings-card">
+                <div class="card-header">
+                    <h2>Settings</h2>
+                    <button class="btn btn-secondary" id="toggleSettings">
+                        <span class="btn-icon">⚙️</span>
+                        Configure
+                    </button>
+                </div>
+                <div class="card-content settings-content" id="settingsContent" style="display: none;">
+                    <div class="setting-item">
+                        <label class="setting-label">
+                            <input type="checkbox" id="enableDaemon" checked>
+                            <span class="setting-text">Enable background monitoring</span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label class="setting-label">
+                            <span class="setting-text">Check interval (minutes)</span>
+                            <select id="checkInterval" class="setting-select">
+                                <option value="15">15 minutes</option>
+                                <option value="30" selected>30 minutes</option>
+                                <option value="60">1 hour</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label class="setting-label">
+                            <input type="text" id="serverUrl" value="http://localhost:3001" class="setting-input">
+                            <span class="setting-text">Server URL</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Toast Notifications -->
+        <div class="toast-container" id="toastContainer"></div>
+    </div>
+
+    <script src="system-checker.js"></script>
+    <script src="renderer.js"></script>
+</body>
+</html>
